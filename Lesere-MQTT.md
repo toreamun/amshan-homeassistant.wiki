@@ -5,3 +5,8 @@ Hvis du bestemmer deg for å kjøpe en Tibber Pulse for å benytte med denne int
 
 # AmsToMqttBridge og amsleser.no
 [AmsToMqttBridge](https://github.com/gskjold/AmsToMqttBridge) som benyttes av [amsleser.no](amsleser.no) har planlagt MQTT støtten som kreves for å fungere (videresending av hele meldingen fra måleren) med denne integrasjonen i sin release [v2.1](https://github.com/gskjold/AmsToMqttBridge/milestone/22). Leseren fra [amsleser.no](amsleser.no) krever verken batteri eller strømforsyning.
+
+# energyintelligence.se P1 elmätaravläsare
+energyintelligence.se leverer flere typer svenske [P1 lesere](https://energyintelligence.se/shop/product-category/p1-han-readers). Disse målerne videresender både hele meldingen og enkeltverdier. 
+
+Topic som skal benyttes er esp32_SERIENR/raw (ser SERIENR er enhetens serienummer).
