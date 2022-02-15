@@ -1,5 +1,3 @@
-# M-BUS-enhet
-
 Integrasjonen støtter streaming fra [M-BUS](https://en.wikipedia.org/wiki/Meter-Bus) (også kalt Meter-Bus) enheter tilkoblet via serieport (vanlig for USB-enhenter) eller nettverk (TCP-IP addresse/port). Sistnevnte er ofte aktuelt om Home Assistant kjører på en annen maskin en den M-BUS er tilkoblet.
 
 Du trenger å ha en [M-BUS](https://en.wikipedia.org/wiki/Meter-Bus) slave enhet tilkoblet HAN (Home Area Network) porten på din måler. Når HAN-porten har en RJ45 kontakt benyttes pinn 1 og 2. Du må koble pinn 1 og 2 til de to koblingspunktene på M-BUS-slaveenheten, som så kobles til en datamaskin. De fleste USB-enheter blir da en serieport på datamaskinen. Du kan benytte programvare (f.eks. `ser2net` eller `socat`) for å sende data over TCP/IP hvis Home Assistant kjører på en annen datamaskin.
