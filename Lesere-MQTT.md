@@ -4,3 +4,4 @@
 Hvis du bestemmer deg for å kjøpe en Tibber Pulse for å benytte med denne integrasjonen er det fint om du benytter denne [invitasjonen](https://tibber.com/no/invite/230c1af6) med vervekode `230c1af6`. I skrivende stund gir invitasjonen 500 kr til bruk i nettbutikken hvor du kan kjøpe Tibber Pulse hvis du blir kunde hos dem. Det er selvsagt ingen garanti for at Tibber ikke kommer med firmware endringer som gjør noe med muligheten for å sette opp lokal MQTT.
 
 # AmsToMqttBridge og amsleser.no
+[AmsToMqttBridge](https://github.com/gskjold/AmsToMqttBridge) som benyttes av [amsleser.no](amsleser.no) har planlagt MQTT støtten som kreves for å fungere (videresending av hele meldingen fra måleren) med denne integrasjonen i sin release [v2.1](https://github.com/gskjold/AmsToMqttBridge/milestone/22). Leseren fra [amsleser.no](amsleser.no) krever verken batteri eller strømforsyning.
