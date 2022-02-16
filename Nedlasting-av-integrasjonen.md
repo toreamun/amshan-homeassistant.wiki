@@ -19,10 +19,22 @@ Integrasjonen er en Home Assistant Custom integration. Den enkleste måten er å
 - Bytt katalog til config
 - Lag katalogen custom_components hvis den ikke eksisterer.
 - Bytt katalog til custom_components
-- Last ned git repoet
+- Last ned amshan
 
 ```
-git clone https://github.com/toreamun/amshan-homeassistant amshan
+wget https://github.com/toreamun/amshan-homeassistant/releases/latest/download/amshan.zip
+```
+
+- Pakk ut filene til katalogen amshan
+
+```
+unzip amshan.zip -d amshan       
+```
+
+- Slett amshan.zip
+
+```
+rm amshan.zip
 ```
 
 - Restart Home Assistant
@@ -34,10 +46,23 @@ git clone https://github.com/toreamun/amshan-homeassistant amshan
 - Bytt katalog Home Assistant sin config katalog
 - Lag katalogen custom_components hvis den ikke eksisterer.
 - Bytt katalog til custom_components
-- Last ned git repoet
+- Last ned amshan
 
 ```
-git clone https://github.com/toreamun/amshan-homeassistant amshan
+wget https://github.com/toreamun/amshan-homeassistant/releases/latest/download/amshan.zip
 ```
 
+- Pakk ut filene til katalogen amshan
+
+```
+unzip amshan.zip -d amshan       
+```
+
+- Slett amshan.zip
+
+```
+rm amshan.zip
+```
+
+- Restart Home Assistant
 - Tøm nettleseren sin cache. Hvis du ikke gjør dette risikerer du å ikke finne integrasjonen i listen av tilgjengelige integrasjoner.
