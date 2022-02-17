@@ -11,4 +11,4 @@ Når MQTT benyttes er det [MQTT komponenten i Home Assistant](https://www.home-a
 
 For topic er # et wildcard. Hvis du bare skriver inn # vil du få alt som sendes til MQTT. Skriver du inn f.feks tibber/# vil du se alt som sendes til topic tibber og eventuelle under-topic.
 
-Hvis du ikke ser noen data er det problemet oppkoblingen fra din liser til HA MQTT.
+Hvis du ikke ser noen data er det problemet oppkoblingen fra din leser til HA MQTT.
