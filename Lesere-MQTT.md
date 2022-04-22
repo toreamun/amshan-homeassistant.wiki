@@ -8,7 +8,7 @@ Hvis du bestemmer deg for å kjøpe en Tibber Pulse for å benytte med denne int
 Tibber Pulse finnes i to varianter (P1/RJ12 og HAN/RJ45) i Sverige avhengig av hvilken måler den skal tilkobles.
 
 # AmsToMqttBridge og amsleser.no
-[AmsToMqttBridge](https://github.com/gskjold/AmsToMqttBridge) som benyttes av [amsleser.no](https://amsleser.no) har planlagt MQTT støtten som kreves for å fungere (videresending av hele meldingen fra måleren) med denne integrasjonen i sin release [v2.1](https://github.com/gskjold/AmsToMqttBridge/milestone/22). Leseren fra [amsleser.no](amsleser.no) krever verken batteri eller strømforsyning.
+[AmsToMqttBridge](https://github.com/gskjold/AmsToMqttBridge) som benyttes av [amsleser.no](https://amsleser.no) støttes fra release [v2.1](https://github.com/gskjold/AmsToMqttBridge/releases/tag/v2.1.0). Leseren fra [amsleser.no](amsleser.no) krever verken batteri eller strømforsyning. Leseren må settes opp til å publisere "rådata" ("Raw data (bytes)" til MQTT. 
 
 # energyintelligence.se P1 elmätaravläsare
 energyintelligence.se leverer flere typer svenske [P1 lesere](https://energyintelligence.se/shop/product-category/p1-han-readers). Både byggesett og komplette lesere. 
