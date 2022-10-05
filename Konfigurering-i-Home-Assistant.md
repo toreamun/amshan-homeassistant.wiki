@@ -1,4 +1,4 @@
-Når integrasjonen er lastet ned, Home Assistant er restartet og nettleser cahce er tømt installeres integrasjonen på samme måte som andre Home Assistant integrasjoner. Søk etter amshan og legg den til (tøm nettleser cahce hvis du ikke finner amshan):
+Når integrasjonen er lastet ned, Home Assistant er restartet og nettleser cache er tømt installeres integrasjonen på samme måte som andre Home Assistant integrasjoner. Søk etter amshan og legg den til (tøm nettleser cache hvis du ikke finner amshan):
 
 ![image](https://user-images.githubusercontent.com/12134766/150140185-a595e7e4-3734-4215-aea6-308c94646387.png)
 
