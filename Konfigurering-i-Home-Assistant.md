@@ -19,7 +19,11 @@ Når man benytter en USB enhet på Linux er det ofte lurt å benytte device-by-i
 
 # Innstillinger
 
-Det er mulig å benytte en skaleringsfaktor for strøm-, effekt- og energimålingene. Noen få målere er ikke tilkoblet direkte til strømnettet, men via en strømomformer med en reduksjonsfaktor som halverer målingene. I det tilfellet kan man benytte skaleringsfaktoren til å få riktige verdier.
+Innstillingene blir tilgjengelig etter at integrasjonen er koblet til måleren.
+
+Det er mulig å benytte en skaleringsfaktor for strøm-, effekt- og energimålingene. Dette omtales også som K-faktor (korreksjonsfaktor). Dette gjelder f.eks for Aidon 6540 og 6550 som er strømtransformatormålere. Den riktige K-faktor kan du få opplyst av ditt nettselskap. Man kan benytte desimaltall, slik at målingene både kan skaleres opp og ned (0.5 gir f.eks en halvering, og 2 gir en dobling).
+
+Man kan også forsøke å regne det ut K-faktor selv hvis man har tilgang til informasjon til transformatoren. Eksempel: Transformatoren på bildet viser A 200 / 5. Dette gir en skaleringsfaktor på 200 / 5 = 40. Legg da inn 40 i instillingene for skaleringsfaktor, og de aktuelle målingene fra måleren din vil bli multiplisert med 40.  ![image](https://user-images.githubusercontent.com/25711055/195438560-5285f71c-37a6-4f5c-9185-fb4d07492c81.jpg)
 
 # Home Assistant Energy
 
