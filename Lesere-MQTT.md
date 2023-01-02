@@ -24,7 +24,7 @@ For å koble konfigurere til egen MQTT må man sette Pulse i aksesspunktmodus. D
 
 
 # AmsToMqttBridge og amsleser.no
-[AmsToMqttBridge](https://github.com/gskjold/AmsToMqttBridge) som benyttes av [amsleser.no](https://amsleser.no) støttes fra release [v2.1](https://github.com/gskjold/AmsToMqttBridge/releases/tag/v2.1.0). Leseren fra [amsleser.no](amsleser.no) krever verken batteri eller strømforsyning. Leseren må settes opp til å publisere "rådata" ("Raw data (bytes)" til MQTT. 
+[AmsToMqttBridge](https://github.com/gskjold/AmsToMqttBridge) som benyttes av [amsleser.no](https://amsleser.no) støttes fra release [v2.1.0](https://github.com/gskjold/AmsToMqttBridge/releases/tag/v2.1.0). Leseren fra [amsleser.no](amsleser.no) krever verken batteri eller strømforsyning. Leseren må settes opp til å publisere "rådata" ("Raw data (bytes)" til MQTT. 
 
 # energyintelligence.se P1 elmätaravläsare
 energyintelligence.se leverer flere typer svenske [P1 lesere](https://energyintelligence.se/shop/product-category/p1-han-readers). Både byggesett og komplette lesere. 
