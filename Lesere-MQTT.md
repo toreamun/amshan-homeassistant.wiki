@@ -11,15 +11,15 @@ For å koble konfigurere til egen MQTT må man sette Pulse i aksesspunktmodus. D
 - Hold inne den lille reset-knappen på siden med noe tynt (f.eks en binders) til den begynner å blinke hurtig
 - Finn Pulse sitt Wifi-aksesspunkt og kobl deg til med passordet som står i fet skrift på baksiden av Pulse.
 - Legg inn detaljer om ditt lokale Wifi og din MQTT:
-  - ssid: navn på ditt lokale Wifi
-  - psk: passordet til ditt lokale Wifi
-  - mqtt_url: adressen til din mqtt på formen `username:password@host` (f.eks myusername:hemmelig@192.168.1.200), eller bare `host` (f.eks 192.168.1.200) hvis din MQTT ikke benytter autentisering.
-  - mqtt_port: MQTT TCP/IP port for din MQTT-server. Denne er normalt 1883.
-  - mqtt_topic: dette er topic som Pulse publiserer til. Legg f.eks pulse/publish. Noter deg hva du legger inn, **for dette er topic du skal benytte når du setter opp integrasjonen**. 
-  - mqtt_topic_sub: dette er topic som Pulse lytter til. Dette benyttes **ikke **av integrasjonen, men legg inn noe (f.eks pulse/subscribe). Dette topic må **IKKE **være det samme som 
+  - `ssid`: navn på ditt lokale Wifi
+  - `psk`: passordet til ditt lokale Wifi
+  - `mqtt_url`: adressen til din mqtt på formen `username:password@host` (f.eks myusername:hemmelig@192.168.1.200), eller bare `host` (f.eks 192.168.1.200) hvis din MQTT ikke benytter autentisering.
+  - `mqtt_port`: MQTT TCP/IP port for din MQTT-server. Denne er normalt 1883.
+  - `mqtt_topic`: dette er topic som Pulse publiserer til. Legg f.eks pulse/publish. Noter deg hva du legger inn. **Dette er topic du skal benytte når du setter opp integrasjonen**.
+  - `mqtt_topic_sub`: dette er topic som Pulse lytter til. Dette benyttes **ikke **av integrasjonen, men legg inn noe (f.eks pulse/subscribe). Dette topic må **IKKE **være det samme som 
 , og bør være et topic hvor det ikke sendes meldinger. Det kan være lurt å unngå wildcard (#) topic.
-  - ca_cert/certificate/private_key: la dette stå tomt hvis du ikke har et avansert MQTT oppsett med SSL og sertifikatautentisering. I så tilfelle vet du nok også hva du skal legge inn her.
-  - update_url: her må det stå en adresse. Legg inn en dummyadresse, f.eks http://1.1.1.1
+  - `ca_cert/certificate/private_key`: la dette stå tomt hvis du ikke har et avansert MQTT oppsett med SSL og sertifikatautentisering. I så tilfelle vet du nok også hva du skal legge inn her.
+  - `update_url`: her må det stå en adresse. Legg inn en dummyadresse, f.eks http://1.1.1.1
   - Klikk på send (hvis det ikke funker med å bare klikke "send", så prøv å klikk "apply" også. Enkelte brukere har opplevd at det ikke holder med å trykke send). Etter noen sekunder bør Pulse begynne å lyse grønt, og du kan gå videre og [konfigurere integrasjonen](https://github.com/toreamun/amshan-homeassistant/wiki/Konfigurering-i-Home-Assistant) 
 
 
