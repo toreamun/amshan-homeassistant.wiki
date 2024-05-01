@@ -21,8 +21,8 @@ For å koble konfigurere til egen MQTT må man sette Pulse i aksesspunktmodus. D
   - `mqtt_topic_sub`: dette er topic som Pulse lytter til. Dette benyttes **ikke **av integrasjonen, men legg inn noe (f.eks pulse/subscribe). Dette topic må **IKKE **være det samme som 
 , og bør være et topic hvor det ikke sendes meldinger. Det kan være lurt å unngå wildcard (#) topic.
   - `ca_cert/certificate/private_key`: la dette stå tomt hvis du ikke har et avansert MQTT oppsett med SSL og sertifikatautentisering. I så tilfelle vet du nok også hva du skal legge inn her.
-  - `update_url`: her må det stå en adresse. Legg inn en dummyadresse, f.eks http://1.1.1.1 (**http:// er påkrevd**)
-  - Klikk på send (hvis det ikke funker med å bare klikke "send", så prøv å klikk "apply" også. Enkelte brukere har opplevd at det ikke holder med å trykke send). Etter noen sekunder bør Pulse begynne å lyse grønt, og du kan gå videre og [konfigurere integrasjonen](https://github.com/toreamun/amshan-homeassistant/wiki/Konfigurering-i-Home-Assistant) 
+  - `update_url`: her må det stå en adresse. Legg inn en dummyadresse, f.eks http://1.1.1.1 (**http:// er påkrevd**). Dette feltet har blitt fjernet i Pulse firmware 1.2.5.
+  - Klikk på "Send" for å lagre endringene i Pulse. Last inn siden på nytt for å verifisere at endringen er lagret. Trykk så på "Apply" for at Pulse skal koble seg opp mot ditt Wifi nettverk og MQTT server. Etter noen sekunder bør Pulse begynne å lyse blått, og du kan gå videre og [konfigurere integrasjonen](https://github.com/toreamun/amshan-homeassistant/wiki/Konfigurering-i-Home-Assistant). Konstant grønt lys betyr at Pulse er i aksesspunktmodus, mens konstant blått lys betyr at Pulse er koblet opp mot ditt lokale Wifi-aksesspunkt og kan koble til MQTT serveren. Se [beskrivelse av Pulse fargekoder her](https://support.tibber.com/nb/articles/4605625-har-du-problemer-med-a-koble-pulse-til-tibber-appen).
 
 
 # AmsToMqttBridge og amsleser.no
