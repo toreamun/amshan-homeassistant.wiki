@@ -5,6 +5,8 @@ Du trenger å ha en [M-BUS](https://en.wikipedia.org/wiki/Meter-Bus) slave enhet
 
 ![image](https://user-images.githubusercontent.com/12134766/146074371-e3e4468a-7f5c-4ed6-8496-073666c1b0de.png)
 
+![146074371-e3e4468a-7f5c-4ed6-8496-073666c1b0de](https://github.com/user-attachments/assets/86d4d5ad-7539-4089-a986-762335809caf)
+
 ## Kjøpe M-BUS USB slave
 
 Denne integrasjonen har blitt testet med flere ulike enkle M-BUS USB-enheter solgt på [eBay](https://www.ebay.com/sch/i.html?_nkw=mbus+usb+slave) og [AliExpress](https://www.aliexpress.com/premium/mbus-usb-slave.html). Søk etter MBUS USB slave. **Det er rapportert om problemer med en type som ser ut som en svart boks med ledning.** Ellers ser det meste ut til å fungere. Rapporter gjerne dine erfaringer.
