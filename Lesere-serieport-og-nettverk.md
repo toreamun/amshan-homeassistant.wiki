@@ -5,7 +5,7 @@ Du trenger å ha en [M-BUS](https://en.wikipedia.org/wiki/Meter-Bus) slave enhet
 
 ![image](https://user-images.githubusercontent.com/12134766/146074371-e3e4468a-7f5c-4ed6-8496-073666c1b0de.png)
 
-![146074371-e3e4468a-7f5c-4ed6-8496-073666c1b0de](https://github.com/user-attachments/assets/86d4d5ad-7539-4089-a986-762335809caf)
+![example-with-rj45-and-raspeberry-pi](https://github.com/user-attachments/assets/3dc74da1-f2ea-4c60-a0bd-0e34649a09b2)
 
 ## Kjøpe M-BUS USB slave
 
