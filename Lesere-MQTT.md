@@ -1,6 +1,6 @@
 Integrasjonen kan motta målermeldinger fra MQTT som både binære DLMS meldinger eller ASCII P1 meldinger. Hvis det er DLMS meldinger kan det være hele HDLC-frame (både med og uten flag-sequence) slik de sendes fra måler, eller bare selve målerdatane fra innholdet av HDLC-frame.
 
-In the HomeAssistant settings, using Mosquitto broker, there is a need to add MQTT topics. Where are these topics described? (Josef Noll, UiO) 
+Fra Tibber Pulse leses også meldinger der flere målermeldinger er pakket sammen, se under.
 
 # Tibber Pulse
 [Tibber Pulse](https://tibber.com/no/store/produkt/pulse) publiserer normalt meldinger fra målerens datastrøm til en MQTT-server i skyen. Man kan sette opp Tibber Pulse til å publisere til et topic på en lokal MQTT-server (f.eks Home Assistant Mosquitto broker Add-On), og sette denne integrasjonen opp til å lytte på disse meldingene. Merk at man da ikke får målingene i Tibber Appen, ettersom målingene ikke lenger sendes til Tibber sin MQTT-server. Tibber Pulse finnes i to varianter (P1/RJ12 og HAN/RJ45) i Sverige avhengig av hvilken måler den skal tilkobles.
@@ -24,6 +24,17 @@ For å koble konfigurere til egen MQTT må man sette Pulse i aksesspunktmodus. D
   - `update_url`: her må det stå en adresse. Legg inn en dummyadresse, f.eks http://1.1.1.1 (**http:// er påkrevd**). Dette feltet har blitt fjernet i Pulse firmware 1.2.5.
   - Klikk på "Send" for å lagre endringene i Pulse. Last inn siden på nytt for å verifisere at endringen er lagret. Trykk så på "Apply" for at Pulse skal koble seg opp mot ditt Wifi nettverk og MQTT server. Etter noen sekunder bør Pulse begynne å lyse blått, og du kan gå videre og [konfigurere integrasjonen](https://github.com/toreamun/amshan-homeassistant/wiki/Konfigurering-i-Home-Assistant). Konstant grønt lys betyr at Pulse er i aksesspunktmodus, mens konstant blått lys betyr at Pulse er koblet opp mot ditt lokale Wifi-aksesspunkt og kan koble til MQTT serveren. Se [beskrivelse av Pulse fargekoder her](https://support.tibber.com/nb/articles/4605625-har-du-problemer-med-a-koble-pulse-til-tibber-appen).
 
+
+## Pakkede meldinger fra Pulse
+
+Pulse kan samle målermeldingene i omtrent ti sekunder og sende dem samlet i én pakket MQTT-melding, i stedet for én målermelding per MQTT-melding. Vi har sett dette både på HAN- og P1-varianten. Etter oppstart sender Pulse vanligvis én målermelding om gangen i noen minutter før den begynner å pakke.
+
+- **HAN-varianten (RJ45, norske og svenske DLMS-målere):** pakkede meldinger leses fra versjon 2026.12.1 av integrasjonen. Med eldre versjoner leses bare den første målermeldingen i hver pakke. Med f.eks. Kaifa er det nesten alltid den korte lista, så spenning, strøm og timesverdier kommer sjelden eller aldri.
+- **P1-varianten (RJ12, svenske P1-målere):** her er telegrammene i tillegg komprimert. De leses fra versjon 2026.12.2 av integrasjonen.
+
+Pulse sender også statusmeldinger og tekst (f.eks. `Debug: …`) på samme topic. Disse gir ingen målerverdier.
+
+Formatet er ikke dokumentert av Tibber, og ny fastvare kan endre det. Hvis loggen viser en advarsel som starter med `Tibber Pulse envelope of … octets not fully understood`, brukes det som kan leses, men vi vil gjerne at du [melder fra](https://github.com/toreamun/amshan-homeassistant/issues) med Pulse-fastvaren og en [debug-logg](https://github.com/toreamun/amshan-homeassistant/wiki/Feils%C3%B8king).
 
 # AmsToMqttBridge og amsleser.no
 [AmsToMqttBridge](https://github.com/gskjold/AmsToMqttBridge) som benyttes av [amsleser.no](https://amsleser.no) støttes fra release [v2.1.0](https://github.com/gskjold/AmsToMqttBridge/releases/tag/v2.1.0). Leseren fra [amsleser.no](amsleser.no) krever verken batteri eller strømforsyning. Leseren må settes opp til å publisere "rådata" ("Raw data (bytes)" til MQTT. 

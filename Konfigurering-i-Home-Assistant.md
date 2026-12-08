@@ -8,7 +8,9 @@ Velg type tilkobling:
 
 # MQTT
 
-For å kunne velge MQTT må du først ha satt opp MQTT-integrasjonen i Home Assistant. Ved oppsett av AMSHAN integrasjonen legger du inn MQTT topic som HAN-port adapter publiserer til. Ved bruk av Tibbe Pulse er dette samme topic som er lagt inn for mqtt_topic i oppsett av Tibber Pulse. Hvis du har en adapter som publiserer de ulike listene som måleren sender til ulike topic kan du legge inn flere separert med komma.
+For å kunne velge MQTT må du først ha satt opp MQTT-integrasjonen i Home Assistant. Ved oppsett av AMSHAN integrasjonen legger du inn MQTT topic som HAN-port adapter publiserer til. Ved bruk av Tibber Pulse er dette samme topic som er lagt inn for mqtt_topic i oppsett av Tibber Pulse. Hvis du har en adapter som publiserer de ulike listene som måleren sender til ulike topic kan du legge inn flere separert med komma.
+
+Under oppsettet venter integrasjonen på en melding fra måleren for å finne produsent, målertype og målernummer. Noen målere (f.eks. Kaifa) sender først en kort liste uten målernummer; da venter integrasjonen opptil 12 sekunder ekstra på en liste med målernummeret (fra versjon 2026.12.1). P1-målere settes opp med det første telegrammet (fra versjon 2026.12.2). En måler som ikke sender målernummer, får ingen unik ID, og den kan derfor legges til to ganger ved en feil.
 
 # Serieport
 
@@ -21,7 +23,7 @@ Når man benytter en USB enhet på Linux er det ofte lurt å benytte device-by-i
 
 Innstillingene blir tilgjengelig etter at integrasjonen er koblet til måleren.
 
-Det er mulig å benytte en skaleringsfaktor for strøm-, effekt- og energimålingene. Dette omtales også som K-faktor (korreksjonsfaktor). Dette gjelder f.eks for Aidon 6540 og 6550 som er strømtransformatormålere. Den riktige K-faktor kan du få opplyst av ditt nettselskap. Man kan benytte desimaltall, slik at målingene både kan skaleres opp og ned (0.5 gir f.eks en halvering, og 2 gir en dobling).
+Det er mulig å benytte en skaleringsfaktor for strøm-, effekt- og energimålingene. Dette omtales også som K-faktor (korreksjonsfaktor). Dette gjelder f.eks for Aidon 6540 og 6550 som er strømtransformatormålere. Den riktige K-faktor kan du få opplyst av ditt nettselskap. Man kan benytte desimaltall, slik at målingene både kan skaleres opp og ned (0.5 gir f.eks en halvering, og 2 gir en dobling). Fra versjon 2026.12.0 gjelder skaleringsfaktoren også P1-verdier som måleren sender i W, Wh, VA eller VAh.
 
 Man kan også forsøke å regne det ut K-faktor selv hvis man har tilgang til informasjon til transformatoren. Eksempel: Transformatoren på bildet viser A 200 / 5. Dette gir en skaleringsfaktor på 200 / 5 = 40. Legg da inn 40 i instillingene for skaleringsfaktor, og de aktuelle målingene fra måleren din vil bli multiplisert med 40.  ![image](https://user-images.githubusercontent.com/25711055/195438560-5285f71c-37a6-4f5c-9185-fb4d07492c81.jpg)
 

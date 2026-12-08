@@ -1,5 +1,7 @@
 Integrasjonen er en Home Assistant Custom integration. Den enkleste måten er å laste den ned med [HACS](https://hacs.xyz/). Da får du også varsel om oppdateringer fra HACS i Home Assistant.
 
+Integrasjonen krever Home Assistant 2026.11 eller nyere (fra versjon 2026.12.0).
+
 ### Nedlasting med HACS
 
 - Velg HACS i hovedmenyen

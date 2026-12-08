@@ -11,6 +11,12 @@ Du trenger å ha en [M-BUS](https://en.wikipedia.org/wiki/Meter-Bus) slave enhet
 
 Denne integrasjonen har blitt testet med flere ulike enkle M-BUS USB-enheter solgt på [eBay](https://www.ebay.com/sch/i.html?_nkw=mbus+usb+slave) og [AliExpress](https://www.aliexpress.com/premium/mbus-usb-slave.html). Søk etter MBUS USB slave. **Det er rapportert om problemer med en type som ser ut som en svart boks med ledning.** Ellers ser det meste ut til å fungere. Rapporter gjerne dine erfaringer.
 
+# USB-adapteren i Linux
+- **Bruk navnet under `/dev/serial/by-id/`**, ikke `/dev/ttyUSB0` og lignende (se [Konfigurering i Home Assistant](Konfigurering-i-Home-Assistant)). Nummeret kan endre seg: samme adapter har i våre tester vært `ttyUSB0` på én maskin og `ttyUSB1` i en virtuell maskin, mens navnet under `/dev/serial/by-id/` var det samme begge steder.
+- **Home Assistant i en virtuell maskin** (f.eks. Proxmox): send USB-adapteren videre til den virtuelle maskinen etter produsent- og produkt-ID. I Proxmox er det for eksempel `qm set <vmid> -usb1 host=067b:2303` for en Prolific PL2303 (ID-en finner du med `lsusb`). Velg så porten under `/dev/serial/by-id/` i integrasjonen.
+- **Hvis adapteren forsvinner en stund** (trekkes ut, eller den virtuelle maskinen mister den), kobler integrasjonen til igjen av seg selv når porten er tilbake, med økende mellomrom opptil ett minutt. Home Assistant trenger ikke startes på nytt.
+- **Andre programmer enn Home Assistant** (f.eks. ser2net eller et eget skript) som kjører som vanlig bruker: på mange Linux-distribusjoner (f.eks. Ubuntu) tilhører serieporten gruppa `dialout`, og brukeren må være med i den for å få åpnet porten (`sudo usermod -aG dialout BRUKERNAVN`, logg så ut og inn igjen).
+
 # Oss brikken
 [Oss brikken](https://oss.no/) (for norske målere) kan kobles til en datamaskin med en USB-kabel. Da blir den til en serieport tilsvarende en generisk MBUS-enhet. 
 
