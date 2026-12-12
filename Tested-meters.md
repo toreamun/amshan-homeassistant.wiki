@@ -38,4 +38,4 @@ The country is where the data was recorded, as far as we know. A meter in the li
 
 ## Missing
 
-We have no recorded data from, among others, Aidon 6550 and 6560 over HAN, or from meters in Denmark. If you can share data from a meter that is not in the list, please open an issue with a debug log of `custom_components.amshan`. The log shows your meter id and your consumption; you can replace the meter id before you share it.
+We have no recorded data from, among others, Aidon 6550 and 6560 over HAN, or from meters in Denmark. If you can share data from a meter that is not in the list, please open an issue with a debug log of `custom_components.amshan`. The log contains your meter id and your consumption, also inside the raw frames.
