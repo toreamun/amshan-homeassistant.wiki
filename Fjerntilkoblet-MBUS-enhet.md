@@ -22,7 +22,7 @@ Eldre versjoner av ser2net bruker `/etc/ser2net.conf`. Tilsvarende linje der:
 
 ## Når forbindelsen brytes
 - **ser2net startes på nytt:** integrasjonen merker at forbindelsen er lukket, og kobler til igjen av seg selv etter noen sekunder.
-- **Maskinen med ser2net startes på nytt eller mister strøm eller nett:** da blir forbindelsen ikke alltid lukket, og integrasjonen merker ikke at det ikke kommer data ([#42](https://github.com/toreamun/amshan-homeassistant/issues/42)). Last inn integrasjonen på nytt fra integrasjonssiden i Home Assistant.
+- **Maskinen med ser2net startes på nytt eller mister strøm eller nett:** da blir forbindelsen ikke alltid lukket. Fra versjon 2026.12.3 merker integrasjonen at det ikke kommer data. Sensorene blir utilgjengelige når det ikke har kommet data på en stund, ut fra hvor ofte måleren sender (mellom 30 sekunder og 10 minutter), og forbindelsen kobles fra og til igjen. Er maskinen fortsatt borte, prøver integrasjonen igjen litt senere, og kobler til så snart den er tilbake ([#42](https://github.com/toreamun/amshan-homeassistant/issues/42)). Med eldre versjoner må integrasjonen lastes inn på nytt fra integrasjonssiden i Home Assistant.
 - **`kickolduser: true`** gjør at en ny tilkobling tar over når porten allerede er i bruk. ser2net godtar som standard bare én tilkobling per port. Startes Home Assistant på nytt mens ser2net ennå ikke har merket at den gamle forbindelsen er borte, blir den nye tilkoblingen ellers avvist til ser2net gir slipp på den gamle.
 
 ## Flere lesere av samme måler
