@@ -1,5 +1,5 @@
 Du kan koble til en nettverkstilkoblet M-BUS-enhet ved å velge nettverk ved oppsett.
-Hvis enheten din er tilkoblet noe som kjører Linux, er [ser2net](https://github.com/cminyard/ser2net) et godt valg. Hvis du har laget en leser kan [ESP-LINK](https://github.com/jeelabs/esp-link) eller [Stream server for ESPHome](https://github.com/oxan/esphome-stream-server) være aktuelt. 
+Hvis enheten din er tilkoblet noe som kjører Linux, er [ser2net](https://github.com/cminyard/ser2net) et godt valg. Har du laget en leser med ESPHome, se [ESPHome](#esphome) under. [ESP-LINK](https://github.com/jeelabs/esp-link) kan også være aktuelt.
 
 # ser2net
 Bruk **rå TCP** i ser2net (`accepter: tcp,PORT`). Integrasjonen støtter ikke RFC 2217 (`accepter: telnet(rfc2217),tcp,PORT`). Med rå TCP sendes bare dataene, så baud og paritet stilles inn i ser2net og ikke i Home Assistant. Velg `network` når du setter opp integrasjonen, og oppgi adressen til maskinen med ser2net og porten.
@@ -35,3 +35,30 @@ Bare ett program bør lese direkte fra serieporten (se [README](https://github.c
 ```
 
 Merk at én tilkobling som slutter å ta imot data, holder igjen alle de andre. Vi har ikke prøvd dette selv; rapporter gjerne erfaringer.
+
+# ESPHome
+Med en ESP32 og en M-BUS-til-TTL-adapter kan [ESPHome](https://esphome.io/) gjøre HAN-porten tilgjengelig over nettverket. Fra ESPHome 2026.10 er komponenten [UART TCP](https://esphome.io/components/uart_tcp/) (`uart_tcp`) innebygd. Den gir en rå TCP-port, slik ser2net gjør. Baud, paritet og stoppbit stilles inn på `uart:`. Velg `network` når du setter opp integrasjonen, og oppgi adressen til ESP-en og porten.
+
+Denne konfigurasjonen gjør en M-BUS-enhet med 2400 baud, partall (even) paritet, 8 databit og én stoppbit tilgjengelig på TCP-port 3001:
+
+```yaml
+uart:
+  id: han_uart
+  rx_pin: GPIO16  # pinnen adapteren er koblet til
+  baud_rate: 2400
+  data_bits: 8
+  parity: EVEN
+  stop_bits: 1
+
+uart_tcp:
+  - uart_id: han_uart
+    role: server
+    port: 3001
+```
+
+- UART TCP tar én tilkobling om gangen. En ny tilkobling slippes inn først når den gamle er lukket.
+- Fra versjon 2026.12.3 merker integrasjonen at det ikke kommer data, for eksempel når ESP-en starter på nytt, og kobler til igjen av seg selv (se [Når forbindelsen brytes](#når-forbindelsen-brytes)).
+- Med eldre ESPHome kan du bruke den eksterne komponenten [Stream server for ESPHome](https://github.com/oxan/esphome-stream-server). Den gir også en rå TCP-port (6638 som standard).
+- ESPHome har også [serial proxy](https://esphome.io/components/serial_proxy/) (`serial_proxy`), som Home Assistant fra 2026.5 viser som en vanlig serieport. Den kan ikke brukes med integrasjonen ennå.
+
+Vi har ikke prøvd dette med en ESP selv; rapporter gjerne erfaringer.
