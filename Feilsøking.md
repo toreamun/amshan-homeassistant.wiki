@@ -17,6 +17,20 @@ data:
 Advarselen `Tibber Pulse envelope of … octets not fully understood: …` betyr at en pakket melding fra Tibber Pulse inneholdt noe integrasjonen ikke kjenner. Det kan skyldes ny fastvare i Pulse. Målermeldingene som kan leses, brukes fortsatt, og advarselen kommer bare én gang per oppstart av Home Assistant (senere tilfeller logges på debug-nivå). Meld gjerne fra i et [issue](https://github.com/toreamun/amshan-homeassistant/issues) med hele advarselen, Pulse-fastvaren og gjerne en debug-logg.
 
 
+# Oppsett av serieport
+Fra versjon 2026.12.4b0 (beta) gir oppsettet disse meldingene når serieporten ikke kan brukes:
+
+| Melding | Betyr | Gjør dette |
+| --- | --- | --- |
+| Kunne ikke finne serieport | Enheten finnes ikke der Home Assistant kjører | Sjekk navnet under `/dev/serial/by-id/` og at adapteren er koblet til. Kjører Home Assistant i en container eller en virtuell maskin, må enheten først gis til den, se [USB-adapteren i Linux](Lesere-serieport-og-nettverk#usb-adapteren-i-linux) |
+| Home Assistant har ikke tilgang til serieporten … | Porten finnes, men kan ikke åpnes | Se [USB-adapteren i Linux](Lesere-serieport-og-nettverk#usb-adapteren-i-linux) |
+| Serieporten er i bruk av et annet program eller av en annen oppføring i denne integrasjonen … | Noe annet har porten | Stopp det andre programmet, eller fjern den andre oppføringen. Bare én kan lese fra porten |
+| Serieporten er verken et enhetsnavn eller en URL av en type som støttes … | URL-en har en type som ikke støttes (f.eks. `hwgrep://`), er feilstavet, eller er skrevet som `vert:port` uten type | Bruk et enhetsnavn, eller `rfc2217://`, `socket://` eller `tcp://` foran `VERT:PORT` |
+| Kunne ikke koble til, vennligst prøv igjen | Ingen svarte på adressen i `socket://`, `tcp://` eller `rfc2217://`, eller `rfc2217://` kan være brukt mot rå TCP i ser2net. For en lokal port: porten ble ikke ledig igjen etter at oppsettet prøvde den | Sjekk adresse og port, at ser2net kjører, at `accepter` i ser2net passer med URL-typen, og at ingen brannmur stopper tilkoblingen. For en lokal port: prøv igjen |
+| Tidsavbrudd ved lesing av data | Porten ble åpnet, men integrasjonen fikk ikke lesbare data fra måleren i tide | Sjekk baud og paritet, koblingen til HAN-porten, og at `socket://` eller `tcp://` ikke er brukt mot RFC 2217 i ser2net (bruk `rfc2217://`, eller rå TCP med `network` i oppsettet) |
+| Kunne ikke åpne serieport. Se logg for mer informasjon | Annen feil, f.eks. en innstilling porten ikke støtter | Se loggen til Home Assistant |
+| Må være en baudrate fra 50 til 4000000 | Verdien er utenfor det oppsettet godtar | Bruk hastigheten måleren krever (HAN-porten bruker oftest 2400) |
+
 # MQTT
 
 Når MQTT benyttes er det [MQTT komponenten i Home Assistant](https://www.home-assistant.io/integrations/mqtt/) som benyttes. I konfigurasjonen av Home Assistant MQTT (http://homeassistant.local:8123/config/mqtt eller Configuration -> Integrations -> MQTT -> Configure) så er det mulig å se hva som blir sendt til et MQTT topic. Se  også https://www.home-assistant.io/docs/mqtt/testing/

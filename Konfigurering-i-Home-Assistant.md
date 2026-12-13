@@ -19,6 +19,10 @@ NB! Noen enheter benytter EVEN paritet (standard er ODD) ved tilkobling. Hvis du
 Når man benytter en USB enhet på Linux er det ofte lurt å benytte device-by-id enhetsnavn slik at enhetsnavnet ikke endrer seg. Da benytter man et enhetsnavn som starter med `/dev/serial/by-id/`. Du kan finne riktig navn i menyen for host (velg Supervisor -> System -> Host -> ... -> Maskinvare).
 ![image](https://user-images.githubusercontent.com/12134766/145182598-d3fa3e7b-2784-4f6a-9aed-b90c66de20fa.png)
 
+Fra versjon 2026.12.4b0 (beta) godtar feltet for serieport `rfc2217://VERT:PORT` for en port som er delt med RFC 2217 (se [Fjerntilkoblet M-BUS-enhet](Fjerntilkoblet-MBUS-enhet)). Da settes baud, databiter, paritet og stoppbiter i Home Assistant. For rå TCP kan du bruke `socket://VERT:PORT` eller `tcp://VERT:PORT` i feltet, eller velge `network` i oppsettet; da settes baud og paritet i ser2net. Oppsettet godtar en baudrate fra 50 til 4000000.
+
+**Ved oppgradering til versjon 2026.12.4b0 (beta) eller nyere:** URL-typene `hwgrep://` og `spy://` støttes ikke lenger. En oppføring som er satt opp med en slik URL, kobler ikke til: fjern den og sett opp måleren på nytt med det faktiske enhetsnavnet, på Linux helst navnet under `/dev/serial/by-id/`.
+
 # Innstillinger
 
 Innstillingene blir tilgjengelig etter at integrasjonen er koblet til måleren.
