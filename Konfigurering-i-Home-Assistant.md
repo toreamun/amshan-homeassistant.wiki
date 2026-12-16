@@ -10,18 +10,18 @@ Velg type tilkobling:
 
 For å kunne velge MQTT må du først ha satt opp MQTT-integrasjonen i Home Assistant. Ved oppsett av AMSHAN integrasjonen legger du inn MQTT topic som HAN-port adapter publiserer til. Ved bruk av Tibber Pulse er dette samme topic som er lagt inn for mqtt_topic i oppsett av Tibber Pulse. Hvis du har en adapter som publiserer de ulike listene som måleren sender til ulike topic kan du legge inn flere separert med komma.
 
-Under oppsettet venter integrasjonen på en melding fra måleren for å finne produsent, målertype og målernummer. Noen målere (f.eks. Kaifa) sender først en kort liste uten målernummer; da venter integrasjonen opptil 12 sekunder ekstra på en liste med målernummeret (fra versjon 2026.12.1). P1-målere settes opp med det første telegrammet (fra versjon 2026.12.2). En måler som ikke sender målernummer, får ingen unik ID, og den kan derfor legges til to ganger ved en feil.
+Under oppsettet venter integrasjonen på en melding fra måleren for å finne produsent, målertype og målernummer. Noen målere (f.eks. Kaifa) sender først en kort liste uten målernummer; da venter integrasjonen opptil 12 sekunder ekstra på en liste med målernummeret (fra versjon 2026.12.1). P1-målere settes opp med det første telegrammet (fra versjon 2026.12.2). En måler som ikke sender målernummer, får ingen unik ID. Fra versjon 2026.12.4 kan den bare legges til på en serieport, en nettverksadresse eller et sett med MQTT topic som ingen annen oppføring bruker. I eldre versjoner kunne den legges til to ganger ved en feil.
 
 # Serieport
 
-NB! Noen enheter benytter EVEN paritet (standard er ODD) ved tilkobling. Hvis du får problemer med tilknytning i Home Assistant er pariteten den første innstillingen du bør teste å endre hvis du er sikker på at enhetsnavnet er riktig.
+NB! Noen enheter benytter EVEN paritet (standard i oppsettet er ingen paritet, N) ved tilkobling. Hvis du får problemer med tilknytning i Home Assistant er pariteten den første innstillingen du bør teste å endre hvis du er sikker på at enhetsnavnet er riktig.
 
 Når man benytter en USB enhet på Linux er det ofte lurt å benytte device-by-id enhetsnavn slik at enhetsnavnet ikke endrer seg. Da benytter man et enhetsnavn som starter med `/dev/serial/by-id/`. Du kan finne riktig navn i menyen for host (velg Supervisor -> System -> Host -> ... -> Maskinvare).
 ![image](https://user-images.githubusercontent.com/12134766/145182598-d3fa3e7b-2784-4f6a-9aed-b90c66de20fa.png)
 
-Fra versjon 2026.12.4b0 (beta) godtar feltet for serieport `rfc2217://VERT:PORT` for en port som er delt med RFC 2217 (se [Fjerntilkoblet M-BUS-enhet](Fjerntilkoblet-MBUS-enhet)). Da settes baud, databiter, paritet og stoppbiter i Home Assistant. For rå TCP kan du bruke `socket://VERT:PORT` eller `tcp://VERT:PORT` i feltet, eller velge `network` i oppsettet; da settes baud og paritet i ser2net. Oppsettet godtar en baudrate fra 50 til 4000000.
+Fra versjon 2026.12.4 godtar feltet for serieport `rfc2217://VERT:PORT` for en port som er delt med RFC 2217 (se [Fjerntilkoblet M-BUS-enhet](Fjerntilkoblet-MBUS-enhet)). Da settes baud, databiter, paritet og stoppbiter i Home Assistant. For rå TCP kan du bruke `socket://VERT:PORT` eller `tcp://VERT:PORT` i feltet, eller velge `network` i oppsettet; da settes baud og paritet i ser2net. Oppsettet godtar en baudrate fra 50 til 4000000.
 
-**Ved oppgradering til versjon 2026.12.4b0 (beta) eller nyere:** URL-typene `hwgrep://` og `spy://` støttes ikke lenger. En oppføring som er satt opp med en slik URL, kobler ikke til: fjern den og sett opp måleren på nytt med det faktiske enhetsnavnet, på Linux helst navnet under `/dev/serial/by-id/`.
+**Ved oppgradering til versjon 2026.12.4 eller nyere:** URL-typene `hwgrep://` og `spy://` støttes ikke lenger. En oppføring som er satt opp med en slik URL, kobler ikke til: fjern den og sett opp måleren på nytt med det faktiske enhetsnavnet, på Linux helst navnet under `/dev/serial/by-id/`.
 
 # Innstillinger
 
@@ -33,6 +33,10 @@ Man kan også forsøke å regne det ut K-faktor selv hvis man har tilgang til in
 
 # Home Assistant Energy
 
-Når integrasjonen er lagt til kan man koble timesmålingene til Home Assistant Energy. Dette gjør man i Configuration -> Energy. Sensoren for eksport er selvsagt bare aktuell hvis du produserer strøm. Merk at måleren bare sender de aktuelle målingene hver time, og rett etter at integrasjonen er satt opp og frem til neste hele time vil sensorene ha verdi "unknown".
+Når integrasjonen er lagt til, kan du koble energisensorene til energipanelet i Home Assistant.
+
+**Norske målere, fra versjon 2026.12.3:** bruk helst sensorene for løpende energi (`sensor.<produsent>_active_energy_import_estimated`, og `…_export_estimated` hvis du produserer strøm). Måleren sender energitelleren bare én gang i timen, så med timesmålingene havner forbruket i timen etter og får prisen for den timen. README beskriver [forskjellen på sensorene](https://github.com/toreamun/amshan-homeassistant#hvilken-sensor-i-energipanelet) og [hvordan de kobles til](https://github.com/toreamun/amshan-homeassistant#koble-til-energipanelet). Bruk ikke begge samtidig, da telles forbruket to ganger.
+
+**Med timesmålingene:** dette gjør man i Configuration -> Energy. Sensoren for eksport er selvsagt bare aktuell hvis du produserer strøm. Merk at måleren bare sender de aktuelle målingene hver time, og rett etter at integrasjonen er satt opp og frem til neste hele time vil sensorene ha verdi "unknown".
 
 ![image](https://user-images.githubusercontent.com/12134766/150300644-ac0c9916-ab25-47c5-a30a-bcf8b8c19aff.png)

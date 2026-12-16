@@ -20,7 +20,7 @@ Denne integrasjonen har blitt testet med flere ulike enkle M-BUS USB-enheter sol
   - Uten `--privileged`: gi enheten til containeren med `--device /dev/serial/by-id/usb-…` (`devices:` i Docker Compose), og bruk det samme navnet i Home Assistant. Det holder ikke å montere `/dev` som volum (`-v /dev:/dev`): porten er synlig, men kan ikke åpnes («Operation not permitted»).
 - **Home Assistant OS** gir Home Assistant tilgang til USB-serieporter uten ekstra oppsett. Kjører Home Assistant OS i en virtuell maskin, må adapteren først gis til den virtuelle maskinen (se over).
 - **Home Assistant installert rett på Linux** (Core i et virtuelt miljø): brukeren som kjører Home Assistant, må ha tilgang til porten, vanligvis ved å være med i gruppa som eier den, ofte `dialout` (`sudo usermod -aG dialout BRUKERNAVN`, start så Home Assistant på nytt). `ls -l /dev/serial/by-id/` viser hvilken port navnet peker på, og `ls -l` på porten viser gruppa.
-- Fra versjon 2026.12.4b0 (beta) sier oppsettet «Home Assistant har ikke tilgang til serieporten» når porten finnes, men ikke kan åpnes på grunn av tilgang, og «Kunne ikke finne serieport» når den ikke finnes der Home Assistant kjører.
+- Fra versjon 2026.12.4 sier oppsettet «Home Assistant har ikke tilgang til serieporten» når porten finnes, men ikke kan åpnes på grunn av tilgang, og «Kunne ikke finne serieport» når den ikke finnes der Home Assistant kjører.
 - **Andre programmer enn Home Assistant** (f.eks. ser2net eller et eget skript) som kjører som vanlig bruker: på mange Linux-distribusjoner (f.eks. Ubuntu) tilhører serieporten gruppa `dialout`, og brukeren må være med i den for å få åpnet porten (`sudo usermod -aG dialout BRUKERNAVN`, logg så ut og inn igjen).
 
 # Oss brikken

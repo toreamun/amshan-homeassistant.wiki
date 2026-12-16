@@ -18,7 +18,7 @@ Advarselen `Tibber Pulse envelope of … octets not fully understood: …` betyr
 
 
 # Oppsett av serieport
-Fra versjon 2026.12.4b0 (beta) gir oppsettet disse meldingene når serieporten ikke kan brukes:
+Fra versjon 2026.12.4 gir oppsettet disse meldingene når serieporten ikke kan brukes:
 
 | Melding | Betyr | Gjør dette |
 | --- | --- | --- |

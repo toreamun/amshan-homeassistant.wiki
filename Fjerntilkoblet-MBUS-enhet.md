@@ -4,7 +4,7 @@ Hvis enheten din er tilkoblet noe som kjører Linux, er [ser2net](https://github
 # ser2net
 Det enkleste er **rå TCP** i ser2net (`accepter: tcp,PORT`). Da sendes bare dataene, så baud og paritet stilles inn i ser2net og ikke i Home Assistant. Velg `network` når du setter opp integrasjonen, og oppgi adressen til maskinen med ser2net og porten.
 
-Fra versjon 2026.12.4b0 (beta) virker også **RFC 2217** (`accepter: telnet(rfc2217),tcp,PORT`). Velg da `serial` i oppsettet og skriv `rfc2217://VERT:PORT` i feltet for serieport. Baud, databiter, paritet og stoppbiter settes i Home Assistant og sendes til ser2net. Eldre versjoner støtter ikke RFC 2217.
+Fra versjon 2026.12.4 virker også **RFC 2217** (`accepter: telnet(rfc2217),tcp,PORT`). Velg da `serial` i oppsettet og skriv `rfc2217://VERT:PORT` i feltet for serieport. Baud, databiter, paritet og stoppbiter settes i Home Assistant og sendes til ser2net. Eldre versjoner støtter ikke RFC 2217.
 
 URL-typen må passe med oppsettet i ser2net. `rfc2217://` mot rå TCP (`accepter: tcp,PORT`) kan gi «Kunne ikke koble til» etter noen sekunder, og `socket://` eller `tcp://` mot RFC 2217 kan gi «Tidsavbrudd ved lesing av data». Får du en av dem, sjekk `accepter`-linja i ser2net.
 
