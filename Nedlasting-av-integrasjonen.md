@@ -1,70 +1,33 @@
-Integrasjonen er en Home Assistant Custom integration. Den enkleste måten er å laste den ned med [HACS](https://hacs.xyz/). Da får du også varsel om oppdateringer fra HACS i Home Assistant.
+Integrasjonen er en egen integrasjon (custom integration), og den installeres fra markedsplassen i Home Assistant. Markedsplassen er bygd inn i Home Assistant fra versjon 2026.11 og har tatt over for HACS. Der får du også nye versjoner, under Innstillinger → Oppdateringer.
 
 Integrasjonen krever Home Assistant 2026.11 eller nyere (fra versjon 2026.12.0).
 
-### Nedlasting med HACS
+[![Åpne Home Assistant og vis integrasjonen, klar til å installeres.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=toreamun&repository=amshan-homeassistant&category=integration)
 
-- Velg HACS i hovedmenyen
-- Velg Integrations
-- Velg på "Explore & download repositories"
-- Søk etter AMSHAN og velg dette
-- Velg "Download this repository with HACS"
-- Velg "Download"
-- Restart Home Assistant
-- Tøm nettleseren sin cache. Hvis du ikke gjør dette risikerer du å ikke finne integrasjonen i listen av tilgjengelige integrasjoner.
+### Installering fra markedsplassen
 
-### Nedlasting uten HACS på Home Assistant OS
+- Gå til Innstillinger → Marketplace. Den er bare for administratorer.
+- Første gang viser markedsplassen en advarsel om at det du installerer, er laget av fellesskapet. Godta den.
+- Søk etter «amshan», og åpne integrasjonen. Den heter «AMS HAN meter», eller «AmsHan» før versjon 2026.12.5.
+- Velg «Installer». Bekreft versjonen med «Installer» igjen.
+- Oppsettet åpnes når integrasjonen er installert. Lukker du det, legger du til integrasjonen senere under Innstillinger → Enheter og tjenester. Se [Konfigurering i Home Assistant](https://github.com/toreamun/amshan-homeassistant/wiki/Konfigurering-i-Home-Assistant).
 
-- Gå til Supervisor panel og installer en SSH add-on
-- Start SSH add-on
-- Gå til SSH add-on
-- Bytt katalog til config
-- Lag katalogen custom_components hvis den ikke eksisterer.
-- Bytt katalog til custom_components
-- Last ned amshan
+Det trengs ingen omstart av Home Assistant første gang integrasjonen installeres. Ved oppdateringer ber Home Assistant om omstart under Innstillinger → System → Reparasjoner, og kan starte på nytt for deg der.
 
-```
-wget https://github.com/toreamun/amshan-homeassistant/releases/latest/download/amshan.zip
-```
+Hadde du integrasjonen fra HACS, ble den flyttet til markedsplassen av seg selv da Home Assistant ble oppdatert til 2026.11, og den får fortsatt oppdateringer.
 
-- Pakk ut filene til katalogen amshan
+### Installering uten markedsplassen
+
+Bruk dette bare hvis du ikke vil bruke markedsplassen. Da får du ikke varsel om nye versjoner, og hver ny versjon må lastes ned på samme måte.
+
+- Åpne en terminal med tilgang til konfigurasjonsmappen til Home Assistant, mappen med `configuration.yaml`. På Home Assistant OS kan du bruke appen «Terminal & SSH».
+- Lag mappen `custom_components` hvis den ikke finnes, og gå inn i den.
+- Last ned integrasjonen, pakk den ut i mappen `amshan`, og slett zip-fila:
 
 ```
-unzip amshan.zip -d amshan       
+wget -O amshan.zip https://github.com/toreamun/amshan-homeassistant/releases/latest/download/amshan.zip && unzip -o amshan.zip -d amshan && rm amshan.zip
 ```
 
-- Slett amshan.zip
+- Start Home Assistant på nytt, og legg til integrasjonen under Innstillinger → Enheter og tjenester.
 
-```
-rm amshan.zip
-```
-
-- Restart Home Assistant
-- Tøm nettleseren sin cache. Hvis du ikke gjør dette risikerer du å ikke finne integrasjonen i listen av tilgjengelige integrasjoner.
-
-### Nedlasting uten HACS i container
-
-- Åpne en terminal
-- Bytt katalog Home Assistant sin config katalog
-- Lag katalogen custom_components hvis den ikke eksisterer.
-- Bytt katalog til custom_components
-- Last ned amshan
-
-```
-wget https://github.com/toreamun/amshan-homeassistant/releases/latest/download/amshan.zip
-```
-
-- Pakk ut filene til katalogen amshan
-
-```
-unzip amshan.zip -d amshan       
-```
-
-- Slett amshan.zip
-
-```
-rm amshan.zip
-```
-
-- Restart Home Assistant
-- Tøm nettleseren sin cache. Hvis du ikke gjør dette risikerer du å ikke finne integrasjonen i listen av tilgjengelige integrasjoner.
+For å fjerne en slik installering sletter du mappen `custom_components/amshan` og starter Home Assistant på nytt.

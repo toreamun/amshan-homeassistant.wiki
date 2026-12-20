@@ -1,4 +1,4 @@
-Når integrasjonen er lastet ned, Home Assistant er restartet og nettleser cache er tømt installeres integrasjonen på samme måte som andre Home Assistant integrasjoner. Søk etter amshan og legg den til (tøm nettleser cache hvis du ikke finner amshan):
+Når integrasjonen er installert fra markedsplassen, åpnes oppsettet av seg selv. Ellers legger du den til som andre integrasjoner: Innstillinger → Enheter og tjenester → Legg til integrasjon, og søk etter «AMS HAN meter». Se [Nedlasting av integrasjonen](https://github.com/toreamun/amshan-homeassistant/wiki/Nedlasting-av-integrasjonen).
 
 ![image](https://user-images.githubusercontent.com/12134766/150140185-a595e7e4-3734-4215-aea6-308c94646387.png)
 
