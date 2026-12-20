@@ -14,7 +14,7 @@ Under oppsettet venter integrasjonen på en melding fra måleren for å finne pr
 
 # Serieport
 
-Fra versjon 2026.12.5b0 (beta) finner oppsettet baudrate og paritet selv. Begge står på «Auto» under «Avansert», og oppsettet prøver 2400 med partall (E), ingen (N) og oddetall (O) paritet, så 115200 med ingen og 9600 med partall og ingen, til måleren kan leses. Det som virker, lagres i oppføringen. Du kan velge én av dem og la den andre stå på «Auto». Oppføringer som er satt opp før, beholder det de har lagret.
+Fra versjon 2026.12.5 finner oppsettet baudrate og paritet selv. Begge står på «Auto» under «Avansert», og oppsettet prøver 2400 med partall (E), ingen (N) og oddetall (O) paritet, så 115200 med ingen og 9600 med partall og ingen, til måleren kan leses. Det som virker, lagres i oppføringen. Du kan velge én av dem og la den andre stå på «Auto». Oppføringer som er satt opp før, beholder det de har lagret.
 
 I versjon 2026.12.4 og eldre er standard ingen paritet (N). Noen enheter bruker partall (EVEN). Hvis du får problemer med tilkoblingen i en slik versjon, er pariteten den første innstillingen du bør prøve å endre, når du er sikker på at enhetsnavnet er riktig.
 
