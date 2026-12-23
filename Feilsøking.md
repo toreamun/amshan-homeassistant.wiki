@@ -1,48 +1,54 @@
+Start med meldingen du ser. Hjelper ikke tiltaket, se [Logg og diagnostikk](#logg-og-diagnostikk) nederst.
 
-# Logg
-Det enkleste er å slå på feilsøkingslogging fra integrasjonen: Settings → Devices & services → AMS HAN meter → menyen → Enable debug logging (på norsk: Innstillinger → Enheter og tjenester). Fra versjon 2026.12.0 tar dette også med biblioteket `han`, som logger rammer og telegrammer det ikke kan lese. Når du slår loggingen av igjen (Disable debug logging), kan loggen lastes ned med Download. Se også https://www.home-assistant.io/docs/configuration/troubleshooting/
+# Meldinger i oppsettet
 
-Man kan også endre loglevel til debug for integrasjonen (`custom_components.amshan: debug`) og biblioteket (`han: debug`). Se mer om hvordan her: https://www.home-assistant.io/integrations/logger/
-Loggen finner man i filsystemet eller ved å gå til http://homeassistant.local:8123/config/logs og klikke på knappen "Load full Home Assistant log" helt nederst.
+| Melding | Betyr | Gjør dette |
+| --- | --- | --- |
+| Fikk ingen data fra måleren som kunne leses … | Det kom ingen målerdata som kunne leses i tide | Sjekk at leseren sitter i HAN-porten, og at nettselskapet har åpnet porten (det må bestilles hos noen). Nettverk: sjekk enheten i andre enden, og med ser2net at URL-typen passer med `accepter`. MQTT: sjekk emnet, og at leseren sender rådata, ikke JSON ([se under](#mqtt)) |
+| Det kom data, men de kunne ikke leses … | Som regel feil baudrate eller paritet | Serieport: velg baudrate og paritet under «Avansert» hvis «Auto» ikke fant dem. Nettverk: sjekk innstillingene i enheten, for eksempel ser2net, og at den sender rådata. Med OSS-brikken, se [#48](https://github.com/toreamun/amshan-homeassistant/issues/48) |
+| Fant ikke serieporten … | Enheten finnes ikke der Home Assistant kjører | Sjekk at adapteren er koblet til, og velg den i lista. Kjører Home Assistant i en container eller virtuell maskin, må enheten gis til den, se [USB-adapteren i Linux](Lesere-serieport-og-nettverk#usb-adapteren-i-linux) |
+| Home Assistant har ikke tilgang til serieporten … | Porten finnes, men kan ikke åpnes | Se [USB-adapteren i Linux](Lesere-serieport-og-nettverk#usb-adapteren-i-linux) |
+| Serieporten er i bruk av et annet program eller av en annen oppføring … | Noe annet har porten | Legger du til en måler som allerede er satt opp, trenger du ikke gjøre noe. Ellers: stopp det andre programmet, eller slett eller deaktiver den andre oppføringen. Bare én kan lese fra porten |
+| Serieporten er verken et enhetsnavn eller en URL av en type som støttes … | Feilstavet, skrevet som `vert:port` uten type, eller en type som ikke støttes, som `hwgrep://` | Velg porten i lista, eller skriv `rfc2217://`, `socket://` eller `tcp://` foran `VERT:PORT` |
+| Kunne ikke koble til … | Tilkoblingen kunne ikke opprettes | Sjekk adresse og port, at enheten er på, at ikke et annet program er koblet til den, og at ingen brannmur stopper tilkoblingen. Med ser2net: se [Fjerntilkoblet M-BUS-enhet](Fjerntilkoblet-MBUS-enhet#ser2net) om `accepter` og URL-typen |
+| Fikk ikke kontakt innen 10 sekunder … | Adressen svarte ikke i tide | Sjekk at enheten er på og kan nås fra Home Assistant |
+| Fant ikke verten … | Home Assistant fant ikke vertsnavnet | Sjekk navnet, eller bruk IP-adressen |
+| Måleren ble lest, men serieporten ble ikke frigitt i tide … | Porten var ikke ledig igjen etter at oppsettet leste måleren | Prøv igjen om litt |
+| Sjekk at MQTT-integrasjonen er satt opp og aktivert … | MQTT-integrasjonen mangler eller er av | Sett opp [MQTT-integrasjonen](https://www.home-assistant.io/integrations/mqtt/) først |
+| Kunne ikke åpne serieporten. Se loggen … | En annen feil, for eksempel en innstilling porten ikke støtter | Se [loggen](#logg-og-diagnostikk) |
 
-Logg level kan settes med en service i Developer Tools (http://homeassistant.local:8123/developer-tools/service). Velg "Go to yaml mode" og lim inn:
+# Sensorene blir utilgjengelige
+
+Sensorene blir utilgjengelige når det ikke har kommet data som kan leses på en stund, ut fra hvor ofte måleren sender (mellom 30 sekunder og 10 minutter), og tilgjengelige igjen med neste melding. En nettverkstilkobling lukkes og åpnes på nytt av seg selv. Kommer de ikke tilbake, sjekk leseren og forbindelsen til den. For nettverk, se [Når forbindelsen brytes](Fjerntilkoblet-MBUS-enhet#når-forbindelsen-brytes).
+
+# MQTT
+
+Se hva leseren sender: gå til MQTT-integrasjonen under Innstillinger → Enheter og tjenester, velg «Konfigurer», skriv emnet under «Lytt til et emne», og velg «Begynn å lytte». `#` er et jokertegn: `tibber/#` viser alt under `tibber`. Bruk det bare til å lete; i oppsettet skal det konkrete emnet stå. Se også [Testing your setup](https://www.home-assistant.io/docs/mqtt/testing/).
+
+Ser du ingenting, sjekk at du lytter på emnet leseren publiserer til, og at leseren er koblet til samme megler som Home Assistant. Ser du JSON med ferdige verdier, sender leseren ikke rådata; se [Lesere MQTT](Lesere-MQTT) for hva leseren må stilles inn til.
+
+## Advarsel om Tibber Pulse «not fully understood»
+Advarselen `Tibber Pulse envelope of … octets not fully understood: …` betyr at en pakket melding fra Pulse inneholdt noe integrasjonen ikke kjenner, for eksempel etter ny fastvare. Meldingene som kan leses, brukes fortsatt, og advarselen kommer én gang per oppstart. Meld gjerne fra i et [issue](https://github.com/toreamun/amshan-homeassistant/issues) med hele advarselen og Pulse-fastvaren.
+
+# Home Assistant 2027.1
+
+**Bare MQTT versjon 5.** I utviklingsversjonen som blir Home Assistant 2027.1, kobler MQTT-integrasjonen bare til megleren med MQTT versjon 5 ([core#195316](https://github.com/home-assistant/core/pull/195316)). Kan ikke megleren versjon 5, kommer det en sak under Innstillinger → Reparasjoner, og oppføringer som bruker MQTT, viser «MQTT er ikke tilgjengelig». Det er megleren som må oppdateres. Leseren, for eksempel Tibber Pulse, kan fortsatt bruke en eldre versjon hvis megleren godtar den.
+
+**Oppføringer som forsvinner.** Har du to oppføringer for samme måler, med samme unike ID, beholder Home Assistant 2027.1 bare én av dem når det starter. De andre slettes, med enheter og entiteter, etter at det er tatt en sikkerhetskopi i `.storage/core.config_entries.unique_id_collisions.<tid>.json`, og det kommer en sak under Reparasjoner ([core#191552](https://github.com/home-assistant/core/pull/191552)). Sjekk før oppdateringen om samme måler står to ganger, og slett den du ikke bruker.
+
+# Logg og diagnostikk
+
+**Feilsøkingslogg:** Innstillinger → Enheter og tjenester → AMS HAN meter → menyen (⋮) → «Aktiver feilsøkingslogging». Gjenta det som feiler, og velg «Deaktiver feilsøkingslogging». Da lastes loggen ned. Den tar også med biblioteket `han`, som logger meldinger det ikke kan lese.
+
+Det samme kan gjøres med handlingen `logger.set_level` under Innstillinger → Verktøy → Handlinger:
 ```yaml
-service: logger.set_level
+action: logger.set_level
 data:
   custom_components.amshan: debug
   han: debug
 ```
+Hele loggen finnes under Innstillinger → System → Logger → «Vis fullstendige logger». Se også [Troubleshooting](https://www.home-assistant.io/docs/configuration/troubleshooting/).
 
-## Advarsel om Tibber Pulse «not fully understood»
-Advarselen `Tibber Pulse envelope of … octets not fully understood: …` betyr at en pakket melding fra Tibber Pulse inneholdt noe integrasjonen ikke kjenner. Det kan skyldes ny fastvare i Pulse. Målermeldingene som kan leses, brukes fortsatt, og advarselen kommer bare én gang per oppstart av Home Assistant (senere tilfeller logges på debug-nivå). Meld gjerne fra i et [issue](https://github.com/toreamun/amshan-homeassistant/issues) med hele advarselen, Pulse-fastvaren og gjerne en debug-logg.
+**Diagnostikk:** menyen (⋮) på oppføringen → «Last ned diagnostikk». Den viser oppsettet og hvordan lesingen går. Måler-ID, unik ID og hemmeligheter i portinnstillingen er skjult.
 
-
-# Oppsett av serieport
-Fra versjon 2026.12.4 gir oppsettet disse meldingene når serieporten ikke kan brukes:
-
-| Melding | Betyr | Gjør dette |
-| --- | --- | --- |
-| Kunne ikke finne serieport | Enheten finnes ikke der Home Assistant kjører | Sjekk navnet under `/dev/serial/by-id/` og at adapteren er koblet til. Kjører Home Assistant i en container eller en virtuell maskin, må enheten først gis til den, se [USB-adapteren i Linux](Lesere-serieport-og-nettverk#usb-adapteren-i-linux) |
-| Home Assistant har ikke tilgang til serieporten … | Porten finnes, men kan ikke åpnes | Se [USB-adapteren i Linux](Lesere-serieport-og-nettverk#usb-adapteren-i-linux) |
-| Serieporten er i bruk av et annet program eller av en annen oppføring i denne integrasjonen … | Noe annet har porten | Stopp det andre programmet, eller fjern den andre oppføringen. Bare én kan lese fra porten |
-| Serieporten er verken et enhetsnavn eller en URL av en type som støttes … | URL-en har en type som ikke støttes (f.eks. `hwgrep://`), er feilstavet, eller er skrevet som `vert:port` uten type | Bruk et enhetsnavn, eller `rfc2217://`, `socket://` eller `tcp://` foran `VERT:PORT` |
-| Kunne ikke koble til, vennligst prøv igjen | Ingen svarte på adressen i `socket://`, `tcp://` eller `rfc2217://`, eller `rfc2217://` kan være brukt mot rå TCP i ser2net. For en lokal port: porten ble ikke ledig igjen etter at oppsettet prøvde den | Sjekk adresse og port, at ser2net kjører, at `accepter` i ser2net passer med URL-typen, og at ingen brannmur stopper tilkoblingen. For en lokal port: prøv igjen |
-| Tidsavbrudd ved lesing av data | Porten ble åpnet, men integrasjonen fikk ikke lesbare data fra måleren i tide | Sjekk baud og paritet, koblingen til HAN-porten, og at `socket://` eller `tcp://` ikke er brukt mot RFC 2217 i ser2net (bruk `rfc2217://`, eller rå TCP med `network` i oppsettet) |
-| Kunne ikke åpne serieport. Se logg for mer informasjon | Annen feil, f.eks. en innstilling porten ikke støtter | Se loggen til Home Assistant |
-| Må være en baudrate fra 50 til 4000000 | Verdien er utenfor det oppsettet godtar | Bruk hastigheten måleren krever (HAN-porten bruker oftest 2400) |
-
-# MQTT
-
-Når MQTT benyttes er det [MQTT komponenten i Home Assistant](https://www.home-assistant.io/integrations/mqtt/) som benyttes. I konfigurasjonen av Home Assistant MQTT (http://homeassistant.local:8123/config/mqtt eller Configuration -> Integrations -> MQTT -> Configure) så er det mulig å se hva som blir sendt til et MQTT topic. Se  også https://www.home-assistant.io/docs/mqtt/testing/
-
-![image](https://user-images.githubusercontent.com/12134766/154487381-5846a218-c233-478e-9fcf-59838d02288b.png)
-
-For topic er # et wildcard. Hvis du bare skriver inn # vil du få alt som sendes til MQTT. Skriver du inn f.feks tibber/# vil du se alt som sendes til topic tibber og eventuelle under-topic.
-
-Hvis du ikke ser noen data er det problemet oppkoblingen fra din leser til HA MQTT.
-
-**Fra Home Assistant 2027.1: bare MQTT versjon 5.** I utviklingsversjonen som blir Home Assistant 2027.1, kobler MQTT-integrasjonen bare til megleren med MQTT versjon 5 ([core#195316](https://github.com/home-assistant/core/pull/195316)). Kan ikke megleren versjon 5, kobler ikke Home Assistant til, og det kommer en sak under Innstillinger → Reparasjoner: «Home Assistant only supports MQTT protocol version 5. Update your MQTT broker …». En oppføring av denne integrasjonen som bruker MQTT, viser da «MQTT er ikke tilgjengelig. Sjekk at MQTT-integrasjonen er satt opp og aktivert. Home Assistant prøver igjen». Det som må rettes, er megleren, ikke integrasjonen. Leseren, for eksempel Tibber Pulse, kan fortsatt publisere med en eldre versjon hvis megleren godtar den, fordi det bare er forbindelsen mellom Home Assistant og megleren som må bruke versjon 5.
-
-# Oppføringer som forsvinner etter oppdatering
-
-**Fra Home Assistant 2027.1:** har du to oppføringer for samme måler, med samme unike ID, beholder Home Assistant bare én av dem når det starter. De andre slettes, med enheter og entiteter. Først tas det en sikkerhetskopi i `.storage/core.config_entries.unique_id_collisions.<tid>.json`, og det kommer en sak under Reparasjoner ([core#191552](https://github.com/home-assistant/core/pull/191552)). Integrasjonen lager ikke slike par lenger, men en gammel installasjon kan ha dem. Sjekk før oppdateringen om samme måler står to ganger under integrasjonen, og slett den du ikke bruker.
+**Før du deler:** feilsøkingsloggen inneholder måler-ID og forbruket ditt, også inne i rammene som logges i hex. Del diagnostikken først. Legg ved loggen i et [issue](https://github.com/toreamun/amshan-homeassistant/issues) bare om du er komfortabel med det.

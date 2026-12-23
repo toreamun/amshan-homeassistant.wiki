@@ -1,6 +1,6 @@
 Integrasjonen er en egen integrasjon (custom integration), og den installeres fra markedsplassen i Home Assistant. Markedsplassen er bygd inn i Home Assistant fra versjon 2026.11 og har tatt over for HACS. Der får du også nye versjoner, under Innstillinger → Oppdateringer.
 
-Integrasjonen krever Home Assistant 2026.11 eller nyere (fra versjon 2026.12.0).
+Integrasjonen krever Home Assistant 2026.11 eller nyere.
 
 [![Åpne Home Assistant og vis integrasjonen, klar til å installeres.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=toreamun&repository=amshan-homeassistant&category=integration)
 
@@ -8,9 +8,9 @@ Integrasjonen krever Home Assistant 2026.11 eller nyere (fra versjon 2026.12.0).
 
 - Gå til Innstillinger → Marketplace. Den er bare for administratorer.
 - Første gang viser markedsplassen en advarsel om at det du installerer, er laget av fellesskapet. Godta den.
-- Søk etter «amshan», og åpne integrasjonen. Den heter «AMS HAN meter», eller «AmsHan» før versjon 2026.12.5.
+- Søk etter «amshan», og åpne integrasjonen. Den heter «AMS HAN meter».
 - Velg «Installer». Bekreft versjonen med «Installer» igjen.
-- Oppsettet åpnes når integrasjonen er installert. Lukker du det, legger du til integrasjonen senere under Innstillinger → Enheter og tjenester. Se [Konfigurering i Home Assistant](https://github.com/toreamun/amshan-homeassistant/wiki/Konfigurering-i-Home-Assistant).
+- Oppsettet åpnes når integrasjonen er installert. Lukker du det, legger du til integrasjonen senere under Innstillinger → Enheter og tjenester. Se [Konfigurering i Home Assistant](Konfigurering-i-Home-Assistant).
 
 Det trengs ingen omstart av Home Assistant første gang integrasjonen installeres. Ved oppdateringer ber Home Assistant om omstart under Innstillinger → System → Reparasjoner, og kan starte på nytt for deg der.
 

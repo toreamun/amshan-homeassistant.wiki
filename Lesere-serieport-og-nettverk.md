@@ -1,4 +1,4 @@
-Integrasjonen støtter enheter som "streamer" all data fra målerem via serieport (vanlig for USB-enenter) eller nettverk (TCP-IP addresse/port). Sistnevnte er ofte aktuelt om Home Assistant kjører på en annen maskin en den M-BUS er tilkoblet.
+Integrasjonen støtter enheter som sender hele datastrømmen fra måleren via serieport (vanlig for USB-enheter) eller nettverk (adresse og port). Nettverk er ofte aktuelt når Home Assistant kjører på en annen maskin enn den M-BUS-enheten er koblet til, se [Fjerntilkoblet M-BUS-enhet](Fjerntilkoblet-MBUS-enhet).
 
 # M-BUS enhet
 Du trenger å ha en [M-BUS](https://en.wikipedia.org/wiki/Meter-Bus) slave enhet tilkoblet HAN (Home Area Network) porten på din måler. Når HAN-porten har en RJ45 kontakt benyttes pinn 1 og 2. Du må koble pinn 1 og 2 til de to koblingspunktene på M-BUS-slaveenheten, som så kobles til en datamaskin. De fleste USB-enheter blir da en serieport på datamaskinen. Du kan benytte programvare (f.eks. `ser2net` eller `socat`) for å sende data over TCP/IP hvis Home Assistant kjører på en annen datamaskin.
@@ -20,11 +20,11 @@ Denne integrasjonen har blitt testet med flere ulike enkle M-BUS USB-enheter sol
   - Uten `--privileged`: gi enheten til containeren med `--device /dev/serial/by-id/usb-…` (`devices:` i Docker Compose), og bruk det samme navnet i Home Assistant. Det holder ikke å montere `/dev` som volum (`-v /dev:/dev`): porten er synlig, men kan ikke åpnes («Operation not permitted»).
 - **Home Assistant OS** gir Home Assistant tilgang til USB-serieporter uten ekstra oppsett. Kjører Home Assistant OS i en virtuell maskin, må adapteren først gis til den virtuelle maskinen (se over).
 - **Home Assistant installert rett på Linux** (Core i et virtuelt miljø): brukeren som kjører Home Assistant, må ha tilgang til porten, vanligvis ved å være med i gruppa som eier den, ofte `dialout` (`sudo usermod -aG dialout BRUKERNAVN`, start så Home Assistant på nytt). `ls -l /dev/serial/by-id/` viser hvilken port navnet peker på, og `ls -l` på porten viser gruppa.
-- Fra versjon 2026.12.4 sier oppsettet «Home Assistant har ikke tilgang til serieporten» når porten finnes, men ikke kan åpnes på grunn av tilgang, og «Kunne ikke finne serieport» når den ikke finnes der Home Assistant kjører.
+- Oppsettet sier «Home Assistant har ikke tilgang til serieporten» når porten finnes, men ikke kan åpnes på grunn av tilgang, og «Fant ikke serieporten» når den ikke finnes der Home Assistant kjører.
 - **Andre programmer enn Home Assistant** (f.eks. ser2net eller et eget skript) som kjører som vanlig bruker: på mange Linux-distribusjoner (f.eks. Ubuntu) tilhører serieporten gruppa `dialout`, og brukeren må være med i den for å få åpnet porten (`sudo usermod -aG dialout BRUKERNAVN`, logg så ut og inn igjen).
 
 # Oss brikken
-[Oss brikken](https://oss.no/) (for norske målere) kan kobles til en datamaskin med en USB-kabel. Da blir den til en serieport tilsvarende en generisk MBUS-enhet. 
+[Oss brikken](https://oss.no/) (for norske målere) kan kobles til en datamaskin med en USB-kabel. Da blir den til en serieport tilsvarende en generisk MBUS-enhet. Noen OSS-brikker sender hvert linjeskift i dataene som to tegn, og da kan målerdataene ikke leses ennå, se [#48](https://github.com/toreamun/amshan-homeassistant/issues/48).
 
 <img src="https://oss.no/static/1916d632a5f39c6e7fe6cdf5226349b2/3bf79/oss_box_v4%402x.png" width="500" alt="bilde-oss-brikke">
 
