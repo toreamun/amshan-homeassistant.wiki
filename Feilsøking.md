@@ -40,3 +40,9 @@ Når MQTT benyttes er det [MQTT komponenten i Home Assistant](https://www.home-a
 For topic er # et wildcard. Hvis du bare skriver inn # vil du få alt som sendes til MQTT. Skriver du inn f.feks tibber/# vil du se alt som sendes til topic tibber og eventuelle under-topic.
 
 Hvis du ikke ser noen data er det problemet oppkoblingen fra din leser til HA MQTT.
+
+**Fra Home Assistant 2027.1: bare MQTT versjon 5.** I utviklingsversjonen som blir Home Assistant 2027.1, kobler MQTT-integrasjonen bare til megleren med MQTT versjon 5 ([core#195316](https://github.com/home-assistant/core/pull/195316)). Kan ikke megleren versjon 5, kobler ikke Home Assistant til, og det kommer en sak under Innstillinger → Reparasjoner: «Home Assistant only supports MQTT protocol version 5. Update your MQTT broker …». En oppføring av denne integrasjonen som bruker MQTT, viser da «MQTT er ikke tilgjengelig. Sjekk at MQTT-integrasjonen er satt opp og aktivert. Home Assistant prøver igjen». Det som må rettes, er megleren, ikke integrasjonen. Leseren, for eksempel Tibber Pulse, kan fortsatt publisere med en eldre versjon hvis megleren godtar den, fordi det bare er forbindelsen mellom Home Assistant og megleren som må bruke versjon 5.
+
+# Oppføringer som forsvinner etter oppdatering
+
+**Fra Home Assistant 2027.1:** har du to oppføringer for samme måler, med samme unike ID, beholder Home Assistant bare én av dem når det starter. De andre slettes, med enheter og entiteter. Først tas det en sikkerhetskopi i `.storage/core.config_entries.unique_id_collisions.<tid>.json`, og det kommer en sak under Reparasjoner ([core#191552](https://github.com/home-assistant/core/pull/191552)). Integrasjonen lager ikke slike par lenger, men en gammel installasjon kan ha dem. Sjekk før oppdateringen om samme måler står to ganger under integrasjonen, og slett den du ikke bruker.
