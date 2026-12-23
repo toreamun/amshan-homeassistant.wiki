@@ -33,6 +33,8 @@ Det er mulig å benytte en skaleringsfaktor for strøm-, effekt- og energimålin
 
 Man kan også forsøke å regne det ut K-faktor selv hvis man har tilgang til informasjon til transformatoren. Eksempel: Transformatoren på bildet viser A 200 / 5. Dette gir en skaleringsfaktor på 200 / 5 = 40. Legg da inn 40 i instillingene for skaleringsfaktor, og de aktuelle målingene fra måleren din vil bli multiplisert med 40.  ![image](https://user-images.githubusercontent.com/25711055/195438560-5285f71c-37a6-4f5c-9185-fb4d07492c81.jpg)
 
+**Kamstrup-målere, fra versjon 2026.12.6:** Kamstrup-målere med den norske lista sender energitellerne uten oppløsning. Integrasjonen leser dem i 10 Wh, som gir to desimaler i kWh på displayet. Noen målere, mange i Sverige, er satt opp med tre desimaler og sender i Wh. Da ble energien vist 10 ganger for høy. Ingenting i dataene fra måleren skiller de to, så du velger «To desimaler» eller «Tre desimaler» etter det displayet viser. Oppsettet spør når det finner en slik måler, og valget finnes også i innstillingene, for oppføringer som er satt opp før. I Sverige kommer i tillegg et spørsmål under Innstillinger → Reparasjoner. Endrer du valget etter at det finnes energistatistikk, får statistikken et hopp, som rettes under Innstillinger → Verktøy → Statistikk. Andre målere, og P1 fra Kamstrup, berøres ikke.
+
 # Home Assistant Energy
 
 Når integrasjonen er lagt til, kan du koble energisensorene til energipanelet i Home Assistant.
