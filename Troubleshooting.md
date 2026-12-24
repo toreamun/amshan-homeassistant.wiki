@@ -25,7 +25,7 @@ The sensors become unavailable when no data that can be read has come for a whil
 
 See what the reader sends: go to the MQTT integration under Settings → Devices & services, select "Configure", enter the topic under "Listen to a topic", and select "Start listening". `#` is a wildcard: `tibber/#` shows everything under `tibber`. Use it only to look; the setup needs the exact topic. See also [Testing your setup](https://www.home-assistant.io/docs/mqtt/testing/).
 
-If you see nothing, check that you listen to the topic the reader publishes to, and that the reader is connected to the same broker as Home Assistant. If you see JSON with ready-made values, the reader does not send raw data; see [Readers MQTT](Readers-MQTT) for how to set it.
+If you see nothing, check that you listen to the topic the reader publishes to, and that the reader is connected to the same broker as Home Assistant. If you see processed data, such as values in JSON, the reader does not send raw data; see [Readers MQTT](Readers-MQTT) for how to set it.
 
 ## Warning about Tibber Pulse "not fully understood"
 The warning `Tibber Pulse envelope of … octets not fully understood: …` means that a packed message from Pulse held something the integration does not know, for example after new firmware. The messages that can be read are still used, and the warning is logged once per start of Home Assistant. Please report it in an [issue](https://github.com/toreamun/amshan-homeassistant/issues) with the whole warning and the Pulse firmware.

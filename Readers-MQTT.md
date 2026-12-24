@@ -1,4 +1,4 @@
-The integration can receive meter messages from MQTT as binary DLMS messages or as ASCII P1 telegrams. DLMS messages can be the whole HDLC frame (with or without the flag sequence) as the meter sends it, or only the meter data from inside the HDLC frame. The reader must send the data from the meter as it is: a reader that only sends ready-made values as JSON cannot be used.
+The integration can receive meter messages from MQTT as binary DLMS messages or as ASCII P1 telegrams. DLMS messages can be the whole HDLC frame (with or without the flag sequence) as the meter sends it, or only the meter data from inside the HDLC frame. The reader must send the data from the meter as it is: a reader that only sends processed data, such as values in JSON, cannot be used.
 
 From Tibber Pulse, messages where several meter messages are packed together are also read, see below.
 
