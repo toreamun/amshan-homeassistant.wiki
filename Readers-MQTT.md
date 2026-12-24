@@ -35,7 +35,7 @@ Pulse also sends status messages and text (such as `Debug: …`) on the same top
 The format is not documented by Tibber, and new firmware can change it. If the log shows a warning that starts with `Tibber Pulse envelope of … octets not fully understood`, what can be read is used, but please [report it](https://github.com/toreamun/amshan-homeassistant/issues) with the Pulse firmware. See [Log and diagnostics](Troubleshooting#log-and-diagnostics) about what you should share.
 
 # AmsToMqttBridge and amsleser.no
-[AmsToMqttBridge](https://github.com/gskjold/AmsToMqttBridge), which is used by [amsleser.no](https://amsleser.no), is supported from release [v2.1.0](https://github.com/gskjold/AmsToMqttBridge/releases/tag/v2.1.0). The reader from amsleser.no needs neither a battery nor a power supply. The reader must be set up to publish raw data ("Raw data (bytes)") to MQTT. If it sends JSON, the integration cannot read it.
+From firmware 2.5.0, [AmsToMqttBridge](https://github.com/UtilitechAS/amsreader-firmware), which is used by [amsleser.no](https://amsleser.no), does not pass on the meter messages over MQTT in a form the integration can read. Older firmware (2.3.0–2.4.11) with "HEX dump" may work, but has not been tested.
 
 # energyintelligence.se P1 meter readers
 energyintelligence.se sells several kinds of Swedish [P1 readers](https://energyintelligence.se/shop/product-category/p1-han-readers), both kits and complete readers.

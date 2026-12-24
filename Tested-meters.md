@@ -4,6 +4,8 @@ These meters have been tested with data recorded from real meters. Each recordin
 
 All recordings were sent over MQTT, in the form the reader produced them: HDLC frames (with and without flags), frames as hex text, packed Tibber Pulse messages, and P1 telegrams. The serial port and TCP connections read the same data, so the decoding is the same, but they were not part of this test.
 
+"Hex dump" and "P1 telegram" mean a recording of the meter messages, as hex text or as the telegram text, shared by another open source project or in an issue. It shows that the meter can be read, not which reader was used.
+
 The country is where the data was recorded, as far as we know. A meter in the list is not a promise that every variant of it works. If yours does not, please [open an issue](https://github.com/toreamun/amshan-homeassistant/issues) with a debug log.
 
 ## HAN (DLMS)
