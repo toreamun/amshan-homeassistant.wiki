@@ -27,8 +27,8 @@ See what the reader sends: go to the MQTT integration under Settings → Devices
 
 If you see nothing, check that you listen to the topic the reader publishes to, and that the reader is connected to the same broker as Home Assistant. If you see processed data, such as values in JSON, the reader does not send raw data; see [Readers MQTT](Readers-MQTT) for how to set it.
 
-## Warning about Tibber Pulse "not fully understood"
-The warning `Tibber Pulse envelope of … octets not fully understood: …` means that a packed message from Pulse held something the integration does not know, for example after new firmware. The messages that can be read are still used, and the warning is logged once per start of Home Assistant. Please report it in an [issue](https://github.com/toreamun/amshan-homeassistant/issues) with the whole warning and the Pulse firmware.
+## Tibber Pulse: "not fully understood" in the log
+This does not stop the readings. The message `Tibber Pulse envelope of … octets not fully understood: …` means that a packed message from Pulse held a part the integration does not know yet, for example after new firmware. Everything else in the message is read as normal, and the message is logged only once per start of Home Assistant. We would like to hear about it in an [issue](https://github.com/toreamun/amshan-homeassistant/issues), with the whole message and the Pulse firmware, so the integration can learn the new part.
 
 # Home Assistant 2027.1
 
