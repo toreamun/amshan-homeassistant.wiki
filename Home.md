@@ -1,4 +1,4 @@
-The integration reads smart meters through the HAN or P1 port in Home Assistant. Start with the [README](https://github.com/toreamun/amshan-homeassistant#readme). The wiki has the details.
+The integration reads smart meters through the HAN or P1 port in Home Assistant. Start with the [README](https://github.com/toreamun/amshan-homeassistant#readme) ([på norsk](https://github.com/toreamun/amshan-homeassistant/blob/master/README.no.md)). The wiki has the details.
 
 | Page | Contents |
 | --- | --- |
